@@ -1,0 +1,18 @@
+{
+  "name": "ldr-photodiode-virtual-lab",
+  "version": "1.0.0",
+  "description": "Interactive virtual lab for LDR vs Photodiode comparison",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "keywords": ["LDR", "Photodiode", "Sensor", "Virtual Lab"],
+  "author": "Your Name",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5",
+    "body-parser": "^1.20.2"
+  }
+}

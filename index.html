@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LDR vs Photodiode - Virtual Lab</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fflate@0.8.0"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1>🔬 LDR vs Photodiode Virtual Lab</h1>
+                <p>Interactive Comparison of Light Sensors</p>
+            </div>
+            <div class="theme-toggle">
+                <button id="themeBtn" class="theme-btn">🌙 Dark</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <div class="control-card">
+                    <h2>Light Intensity Control</h2>
+                    <div class="slider-container">
+                        <input 
+                            type="range" 
+                            id="lightIntensity" 
+                            class="slider" 
+                            min="0" 
+                            max="100" 
+                            value="50"
+                        >
+                        <div class="intensity-display">
+                            <span id="intensityValue">50</span>
+                            <span class="unit">%</span>
+                        </div>
+                    </div>
+                    <div class="slider-labels">
+                        <span>Dark</span>
+                        <span>Bright</span>
+                    </div>
+                </div>
+
+                <!-- Info Cards -->
+                <div class="info-grid">
+                    <div class="info-card ldr-card">
+                        <h3>Light Dependent Resistor (LDR)</h3>
+                        <div class="info-item">
+                            <label>Output Voltage:</label>
+                            <span id="ldrVoltage" class="value">0.00</span>%
+                        </div>
+                        <div class="info-item">
+                            <label>Resistance:</label>
+                            <span id="ldrResistance" class="value">0.00</span>Ω
+                        </div>
+                        <div class="info-item">
+                            <label>Current:</label>
+                            <span id="ldrCurrent" class="value">0.000000</span>A
+                        </div>
+                        <div class="sensor-info">
+                            <button class="info-btn" onclick="toggleInfo('ldr')">ℹ️ About LDR</button>
+                        </div>
+                    </div>
+
+                    <div class="info-card photodiode-card">
+                        <h3>Photodiode</h3>
+                        <div class="info-item">
+                            <label>Output Voltage:</label>
+                            <span id="photodiodeVoltage" class="value">0.00</span>%
+                        </div>
+                        <div class="info-item">
+                            <label>Photocurrent:</label>
+                            <span id="photocurrent" class="value">0.000000</span>mA
+                        </div>
+                        <div class="info-item">
+                            <label>Responsivity:</label>
+                            <span id="responsivity" class="value">0.60</span>A/W
+                        </div>
+                        <div class="sensor-info">
+                            <button class="info-btn" onclick="toggleInfo('photodiode')">ℹ️ About Photodiode</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Charts Section -->
+            <section class="charts-section">
+                <div class="chart-container">
+                    <h2>Real-Time Response Comparison</h2>
+                    <div class="chart-wrapper">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <h2>Characteristics Analysis</h2>
+                    <div class="chart-controls">
+                        <button class="chart-btn active" onclick="switchChart('voltage')">Voltage Response</button>
+                        <button class="chart-btn" onclick="switchChart('sensitivity')">Sensitivity</button>
+                        <button class="chart-btn" onclick="switchChart('linearity')">Linearity</button>
+                    </div>
+                    <div class="chart-wrapper">
+                        <canvas id="analysisChart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Comparison Table -->
+            <section class="comparison-section">
+                <h2>Technical Specifications</h2>
+                <table class="comparison-table">
+                    <thead>
+                        <tr>
+                            <th>Parameter</th>
+                            <th>LDR</th>
+                            <th>Photodiode</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Response Time</td>
+                            <td>10-100 ms (Slow)</td>
+                            <td>&lt;1 μs (Very Fast)</td>
+                        </tr>
+                        <tr>
+                            <td>Linearity</td>
+                            <td>Nonlinear (Logarithmic)</td>
+                            <td>Linear</td>
+                        </tr>
+                        <tr>
+                            <td>Sensitivity</td>
+                            <td>Moderate (20-30%/lux)</td>
+                            <td>High (60% at 850nm)</td>
+                        </tr>
+                        <tr>
+                            <td>Operating Voltage</td>
+                            <td>5V - 12V</td>
+                            <td>5V - 30V Reverse Bias</td>
+                        </tr>
+                        <tr>
+                            <td>Spectral Range</td>
+                            <td>400nm - 1100nm</td>
+                            <td>200nm - 1100nm (Type dependent)</td>
+                        </tr>
+                        <tr>
+                            <td>Cost</td>
+                            <td>Very Low (~$0.50)</td>
+                            <td>Low-Moderate (~$1-5)</td>
+                        </tr>
+                        <tr>
+                            <td>Dark Current</td>
+                            <td>Very Low</td>
+                            <td>Low (nA range)</td>
+                        </tr>
+                        <tr>
+                            <td>Temperature Stability</td>
+                            <td>Moderate</td>
+                            <td>Good</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Data Export Section -->
+            <section class="export-section">
+                <h2>Data Management</h2>
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="collectData()">📊 Collect Full Data</button>
+                    <button class="btn btn-secondary" onclick="exportCSV()">📥 Export as CSV</button>
+                    <button class="btn btn-secondary" onclick="clearData()">🗑️ Clear Data</button>
+                </div>
+                <div id="dataStatus" class="data-status"></div>
+                <div id="dataTable" class="data-table-wrapper"></div>
+            </section>
+
+            <!-- Info Modals -->
+            <div id="ldrModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeInfo('ldr')">&times;</span>
+                    <h2>Light Dependent Resistor (LDR) - CdS Cell</h2>
+                    <div class="modal-body">
+                        <h3>How it Works:</h3>
+                        <p>An LDR is a photoresistor made of cadmium sulfide (CdS) or similar material. When light hits the material, photons excite electrons from the valence band to the conduction band, reducing the resistance.</p>
+                        
+                        <h3>Key Characteristics:</h3>
+                        <ul>
+                            <li><strong>Nonlinear Response:</strong> Resistance decreases logarithmically with light intensity (R ∝ I^-0.8)</li>
+                            <li><strong>Slow Response:</strong> 10-100ms due to slow recombination of carriers</li>
+                            <li><strong>Low Cost:</strong> Inexpensive and easy to use</li>
+                            <li><strong>Wide Spectral Range:</strong> Responds to 400nm-1100nm wavelengths</li>
+                            <li><strong>Voltage Divider Configuration:</strong> Used with a fixed resistor to create a variable voltage output</li>
+                        </ul>
+
+                        <h3>Applications:</h3>
+                        <ul>
+                            <li>Automatic street light control</li>
+                            <li>Camera flash triggering</li>
+                            <li>Brightness sensors in smartphones</li>
+                            <li>Light-activated switches</li>
+                        </ul>
+
+                        <h3>Physics Behind:</h3>
+                        <p><strong>Photoconductivity Effect:</strong> When photons with energy E = hf ≥ Eg (bandgap energy) hit the material, they excite electrons to the conduction band, creating electron-hole pairs. This increases conductivity and decreases resistance.</p>
+                        <p><strong>Mathematical Model:</strong> R(I) = k / I^n, where k depends on material and geometry, and n ≈ 0.8 for CdS cells.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="photodiodeModal" class="modal">
+                <div class="modal-content">
+                    <span class="close" onclick="closeInfo('photodiode')">&times;</span>
+                    <h2>Photodiode - PIN Junction</h2>
+                    <div class="modal-body">
+                        <h3>How it Works:</h3>
+                        <p>A photodiode is a semiconductor device with a p-n junction biased in reverse. Incident photons generate electron-hole pairs in the depletion region, creating a photocurrent proportional to light intensity.</p>
+                        
+                        <h3>Key Characteristics:</h3>
+                        <ul>
+                            <li><strong>Linear Response:</strong> Current directly proportional to light intensity</li>
+                            <li><strong>Fast Response:</strong> &lt;1 microsecond due to p-n junction properties</li>
+                            <li><strong>High Sensitivity:</strong> Responsivity up to 0.6-0.7 A/W</li>
+                            <li><strong>Low Dark Current:</strong> Minimal current without illumination</li>
+                            <li><strong>Reverse Bias Operation:</strong> Requires biasing to create depletion region</li>
+                        </ul>
+
+                        <h3>Applications:</h3>
+                        <ul>
+                            <li>Fiber optic communication receivers</li>
+                            <li>High-speed optical detection</li>
+                            <li>Precise light measurement</li>
+                            <li>Barcode scanners</li>
+                            <li>Camera image sensors</li>
+                        </ul>
+
+                        <h3>Physics Behind:</h3>
+                        <p><strong>Photo-electric Effect in Semiconductors:</strong> Incident photons excite electrons across the bandgap. In a reverse-biased p-n junction, the electric field in the depletion region accelerates these carriers, creating a measurable current.</p>
+                        <p><strong>Responsivity:</strong> R = (q·η·λ)/(h·c), where η is quantum efficiency, λ is wavelength, q is electron charge, and h·c are Planck constant and light speed.</p>
+                        <p><strong>Current Generation:</strong> I_photo = R·P, where P is optical power.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>© 2026 Virtual Lab | LDR vs Photodiode Comparison | Physics Education Platform</p>
+            <p>Built with ❤️ for STEM Education</p>
+        </footer>
+    </div>
+
+    <script src="simulator.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
